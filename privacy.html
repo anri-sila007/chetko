@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Чётко</h1>
-  <p class="updated">Обновлено 7 декабря 2026 · Updated December 7, 2026</p>
+  <p class="updated">Обновлено 14 декабря 2026 · Updated December 14, 2026</p>
   <nav><a href="#ru">Русский</a><a href="#en">English</a><a href="./">Поддержка</a></nav>
 
   <section id="ru" lang="ru">
@@ -35,14 +35,21 @@
     <h3>Что хранится на телефоне</h3>
     <ul>
       <li>Что ты выбрал исправить, время напоминания и другие настройки.</li>
-      <li>Результаты упражнений: сколько слов понятно, темп, паузы, распознанный текст.</li>
+      <li>Результаты упражнений: сколько слов понятно, темп, паузы, распознанный текст и, если включено «Следить за ртом», доля времени с открытым ртом в процентах.</li>
       <li>Записи голоса для «Было / Стало»: первая запись и контрольный текст раз в неделю. Записи остальных упражнений удаляются, как только ты уходишь с упражнения или записываешь его заново.</li>
     </ul>
     <p>Всё это хранится только в памяти твоего iPhone. Если в настройках iPhone включена резервная копия (iCloud или компьютер), эти данные могут попасть в неё. Этим управляешь ты и Apple.</p>
     <h3>Микрофон и распознавание речи</h3>
     <p>Микрофон записывает речь только во время упражнения, когда ты нажал кнопку записи. Чтобы понять, какие слова слышно, приложение использует распознавание речи Apple. Если твой iPhone умеет распознавать русскую речь на устройстве, звук не покидает телефон. Если не умеет, звук обрабатывают серверы Apple по <a href="https://www.apple.com/legal/privacy/">политике конфиденциальности Apple</a>. Мы эти данные не получаем.</p>
-    <h3>Камера</h3>
-    <p>Камера включается, только если ты сам включил «Следить за ртом». Фронтальная камера TrueDepth измеряет, насколько открыт рот. Изображение обрабатывается на телефоне, не сохраняется и никуда не отправляется.</p>
+    <h3 id="face-ru">Камера и данные о лице (TrueDepth)</h3>
+    <p>Функция «Следить за ртом через камеру» необязательна и по умолчанию выключена. Она работает на устройствах, где доступно отслеживание лица Apple, и использует фронтальную камеру, в том числе TrueDepth, если она есть.</p>
+    <ul>
+      <li><strong>Что используется.</strong> Когда функция включена, система Apple ARKit отслеживает лицо через фронтальную камеру. Из данных о лице приложение берёт только одно значение: насколько открыта челюсть (jawOpen, число от 0 до 1), и признак, видно ли лицо. Приложение не сохраняет фото, видео, карту глубины и трёхмерную модель лица.</li>
+      <li><strong>Зачем.</strong> Только чтобы показать полоску открытия рта во время упражнения, дать совет по дикции и построить график прогресса. Мы не используем данные о лице, чтобы узнавать человека, для входа, рекламы, аналитики или составления профиля.</li>
+      <li><strong>Где хранится и сколько.</strong> Значения открытия челюсти обрабатываются на устройстве, во время записи находятся только в оперативной памяти и на диск не записываются. После записи из них считается один итог: доля времени с открытым ртом в процентах. Этот процент хранится в истории упражнений на твоём устройстве, пока ты его не удалишь.</li>
+      <li><strong>Кому передаётся.</strong> Никому. Данные о лице и этот процент не отправляются нам и не передаются третьим лицам. Если у тебя включена резервная копия устройства, история упражнений с этим процентом может попасть в твою копию iCloud или на твой компьютер.</li>
+      <li><strong>Как удалить.</strong> Настройки → «Сбросить весь прогресс» или удаление приложения. Отключить функцию можно в любой момент переключателем в упражнении или в настройках iPhone.</li>
+    </ul>
     <h3>Уведомления</h3>
     <p>Напоминания создаются на самом телефоне, без интернета. Их можно выключить в приложении или в настройках iPhone.</p>
     <h3>Дети</h3>
@@ -61,14 +68,21 @@
     <h3>What stays on your phone</h3>
     <ul>
       <li>What you chose to improve, your reminder time and other settings.</li>
-      <li>Exercise results: share of understood words, pace, pauses, recognised text.</li>
+      <li>Exercise results: share of understood words, pace, pauses, recognised text and, if mouth tracking is on, the percentage of time your mouth was open enough.</li>
       <li>Voice recordings for "Before / After": the first recording and the weekly control text. Recordings of other exercises are deleted as soon as you leave the exercise or record it again.</li>
     </ul>
     <p>All of it is stored only on your iPhone. If iPhone backup (iCloud or a computer) is on, this data may be included in that backup, which you and Apple control.</p>
     <h3>Microphone and speech recognition</h3>
     <p>The microphone records only during an exercise, after you tap the record button. To check which words can be understood, the app uses Apple's speech recognition. If your iPhone can recognise Russian on the device, audio never leaves the phone. Otherwise audio is processed by Apple's servers under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. We never receive it.</p>
-    <h3>Camera</h3>
-    <p>The camera turns on only if you enable mouth tracking. The front TrueDepth camera measures how wide your mouth opens. Images are processed on the device, never stored and never sent anywhere.</p>
+    <h3 id="face-en">Camera and face data (TrueDepth)</h3>
+    <p>The mouth tracking feature ("Следить за ртом через камеру") is optional and off by default. It works on devices that support Apple's face tracking and uses the front camera, including TrueDepth where the device has it.</p>
+    <ul>
+      <li><strong>What is used.</strong> When the feature is on, Apple's ARKit tracks the face through the front camera. From the face data the app reads only one value, how far the jaw is open (jawOpen, a number from 0 to 1), and whether a face is visible. The app does not save photos, video, depth maps or a 3D model of the face.</li>
+      <li><strong>Why.</strong> Only to show the mouth opening meter during an exercise, give a diction tip and draw the progress chart. We do not use face data to identify anyone, for authentication, advertising, analytics or profiling.</li>
+      <li><strong>Storage and retention.</strong> Jaw opening values are processed on the device, are held only in memory during a recording and are never written to disk. After the recording they are reduced to one result: the percentage of time the mouth was open enough. This percentage is kept in the exercise history on your device until you delete it.</li>
+      <li><strong>Sharing.</strong> None. Face data and this percentage are not sent to us and are not shared with any third party. If you have device backup turned on, the exercise history with this percentage may be included in your own iCloud or computer backup.</li>
+      <li><strong>Deletion.</strong> Settings → "Сбросить весь прогресс" (reset all progress), or delete the app. You can turn the feature off at any time with the switch in the exercise or in iPhone Settings.</li>
+    </ul>
     <h3>Notifications</h3>
     <p>Reminders are scheduled on the device without the internet. Turn them off in the app or in iPhone Settings.</p>
     <h3>Children</h3>
